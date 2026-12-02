@@ -119,7 +119,7 @@ HTML-письма Бигвола (сеть скалодромов) для рас
 
 | Письмо | Тема | Прехедер | Просмотр |
 |---|---|---|---|
-| Общая версия: Бигвол в цифрах | Наш 2026 в цифрах: 52 130 подходов к стене | Рекорды, любимое время и лучшие дни сезона | [itogi_2026.html](https://elenkar14-netizen.github.io/bigwall_sport/itogi_2026.html) |
+| Общая версия: Бигвол в цифрах | Наш 2026 в цифрах: 51 945 визитов | Рекорды, любимое время и лучшие дни сезона | [itogi_2026.html](https://elenkar14-netizen.github.io/bigwall_sport/itogi_2026.html) |
 | Персональная версия (пример данных) | {{Name}}, твой год в Бигволе | Сколько раз мы виделись и в какое время ты лазаешь чаще всего | [itogi_2026_personal.html](https://elenkar14-netizen.github.io/bigwall_sport/itogi_2026_personal.html) |
 | Карточка для сторис (страница) | — | Цифры берутся из ссылки; без параметров показывается общая карточка | [itogi_2026_card.html](https://elenkar14-netizen.github.io/bigwall_sport/itogi_2026_card.html?v=24&top=5&p=evening&h=19&d=1&m=9&s=12) |
 

@@ -29,8 +29,8 @@
     <div class="bwwr-blob1"></div><div class="bwwr-blob2"></div>
     <div class="bwwr-in">
       <p class="bwwr-lab" id="bwwrLab">Мой сезон в Бигволе</p>
-      <p class="bwwr-big" id="bwwrBig">52 130</p>
-      <p class="bwwr-cap" id="bwwrCap">подходов к стене</p>
+      <p class="bwwr-big" id="bwwrBig">51 945</p>
+      <p class="bwwr-cap" id="bwwrCap">визитов за сезон</p>
       <div class="bwwr-top" id="bwwrTop">Сезон 2026</div>
       <div class="bwwr-tiles" id="bwwrTiles"></div>
     </div>
@@ -51,9 +51,11 @@
   function el(id){return document.getElementById(id);}
   function tile(n,t){return '<div class="bwwr-tile"><p class="bwwr-tn">'+n+'</p><p class="bwwr-tt">'+t+'</p></div>';}
 
-  var v=int('v',1,999), top=int('top',1,100), h=int('h',0,23), d=int('d',0,6), m=int('m',1,12), s=int('s',0,60);
+  var v=int('v',1,999), top=int('top',1,100), h=int('h',0,23), d=int('d',0,6), m=int('m',1,12), s=int('s',0,60), a=int('a',1,12);
+  var fm=(q.get('f')||'').match(/^(\d{2})\.(\d{2})$/);
   var P={morning:'Утренний скалолаз',day:'Дневной скалолаз',evening:'Вечерний скалолаз',night:'Ночной скалолаз'};
   var D=['по понедельникам','по вторникам','по средам','по четвергам','по пятницам','по субботам','по воскресеньям'];
+  var MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
   var M=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
   var persona=P[q.get('p')]||null;
   var personal=v!==null;
@@ -64,15 +66,17 @@
     el('bwwrTop').textContent=top?('Топ-'+top+'% скалолазов Бигвола'):'Сезон 2026';
     var t='';
     if(persona&&h!==null) t+=tile(h+':00',persona+(d!==null?', чаще всего '+D[d]:''));
-    if(s!==null&&s>=2) t+=tile(s+' '+pl(s,'неделя','недели','недель'),'подряд на стене');
+    if(s!==null&&s>=3) t+=tile(s+' '+pl(s,'неделя','недели','недель'),'подряд на стене');
+    else if(fm&&+fm[2]>=1&&+fm[2]<=12) t+=tile(parseInt(fm[1],10)+' '+MG[+fm[2]-1],'мой первый визит сезона');
     if(m!==null) t+=tile(M[m-1],'пик моего сезона');
+    else if(a!==null) t+=tile(a+' '+pl(a,'месяц','месяца','месяцев'),'с Бигволом');
     el('bwwrTiles').innerHTML=t;
   }else{
     el('bwwrLab').textContent='Сезон в Бигволе';
-    el('bwwrTiles').innerHTML=tile('15 300','скалолазов были с нами с июля')+tile('19:00','любимое время Бигвола')+tile('655','стартов на соревнованиях');
+    el('bwwrTiles').innerHTML=tile('15 277','скалолазов были с нами с июля')+tile('19:00','любимое время Бигвола')+tile('655','стартов на соревнованиях');
   }
 
-  var keep=new URLSearchParams();['v','top','p','h','d','m','s'].forEach(function(k){if(q.get(k)!==null)keep.set(k,q.get(k));});
+  var keep=new URLSearchParams();['v','top','p','h','d','m','s','a','f'].forEach(function(k){if(q.get(k)!==null)keep.set(k,q.get(k));});
   var qs=keep.toString();var url=location.origin+location.pathname+(qs?'?'+qs:'');
   var text=personal?('Мой сезон в Бигволе: '+v+' '+pl(v,'визит','визита','визитов')+(top?', топ-'+top+'% скалолазов':'')+' 🧗'):'Сезон в Бигволе в цифрах 🧗';
 
