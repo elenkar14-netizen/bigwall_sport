@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Мой сезон в Бигволе</title><style>body{margin:0;background:#E4E3DF}</style></head><body>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+.bwwr{font-family:'Inter Tight',Arial,sans-serif;color:#1F3D57;background:#E4E3DF;padding:32px 12px 40px;box-sizing:border-box;text-align:center}
+.bwwr *{box-sizing:border-box}
+.bwwr-card{position:relative;width:336px;height:597px;margin:0 auto;background:#EEF883;border-radius:24px;overflow:hidden;text-align:left;padding:26px 24px}
+.bwwr-blob1{position:absolute;width:260px;height:260px;border-radius:50%;background:#DCDBFB;right:-110px;top:-90px}
+.bwwr-blob2{position:absolute;width:180px;height:180px;border-radius:50%;background:#DCDBFB;left:-80px;bottom:-70px}
+.bwwr-in{position:relative}
+.bwwr-lab{font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;margin:0}
+.bwwr-big{font-weight:900;font-size:96px;line-height:.95;margin:22px 0 0;letter-spacing:-2px}
+.bwwr-cap{font-weight:900;font-size:20px;text-transform:uppercase;line-height:1.1;margin:6px 0 0}
+.bwwr-top{display:inline-block;background:#1F3D57;color:#EEF883;font-weight:900;font-size:15px;text-transform:uppercase;line-height:1.2;border-radius:10px;padding:9px 12px;margin:16px 0 0}
+.bwwr-tiles{margin:18px 0 0}
+.bwwr-tile{background:#FFFFFF;border-radius:14px;padding:11px 14px;margin:0 0 8px}
+.bwwr-tn{font-weight:900;font-size:22px;line-height:1.1;text-transform:uppercase;margin:0}
+.bwwr-tt{font-weight:500;font-size:13px;line-height:1.35;color:#33475A;margin:2px 0 0}
+.bwwr-foot{position:absolute;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;align-items:flex-end}
+.bwwr-logo{font-weight:900;font-size:24px;letter-spacing:.5px;text-transform:uppercase;line-height:1}
+.bwwr-site{font-weight:700;font-size:12px;line-height:1}
+.bwwr-btns{max-width:336px;margin:20px auto 0}
+.bwwr-btn{display:block;width:100%;border:0;border-radius:10px;background:#1F3D57;color:#FFFFFF;font-family:'Inter Tight',Arial,sans-serif;font-weight:900;font-size:14px;text-transform:uppercase;padding:17px 0;margin:0 0 10px;cursor:pointer;text-decoration:none;line-height:18px}
+.bwwr-note{font-size:13px;color:#7C93A8;margin:6px 0 0;line-height:1.5}
+</style>
+
+<div class="bwwr">
+  <div class="bwwr-card" id="bwwrCard">
+    <div class="bwwr-blob1"></div><div class="bwwr-blob2"></div>
+    <div class="bwwr-in">
+      <p class="bwwr-lab" id="bwwrLab">Мой сезон в Бигволе</p>
+      <p class="bwwr-big" id="bwwrBig">52 130</p>
+      <p class="bwwr-cap" id="bwwrCap">подходов к стене</p>
+      <div class="bwwr-top" id="bwwrTop">Сезон 2026</div>
+      <div class="bwwr-tiles" id="bwwrTiles"></div>
+    </div>
+    <div class="bwwr-foot"><span class="bwwr-logo">Бигвол</span><span class="bwwr-site">bigwallsport.ru</span></div>
+  </div>
+
+  <div class="bwwr-btns">
+    <button class="bwwr-btn" id="bwwrShare" type="button">Поделиться</button>
+    <p class="bwwr-note">Выложи карточку в сторис и отметь Бигвол</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  function int(k,min,max){var n=parseInt(q.get(k),10);return (isNaN(n)||n<min||n>max)?null:n;}
+  function pl(n,a,b,c){var m=n%100,m1=n%10;if(m>10&&m<20)return c;if(m1===1)return a;if(m1>=2&&m1<=4)return b;return c;}
+  function el(id){return document.getElementById(id);}
+  function tile(n,t){return '<div class="bwwr-tile"><p class="bwwr-tn">'+n+'</p><p class="bwwr-tt">'+t+'</p></div>';}
+
+  var v=int('v',1,999), top=int('top',1,100), h=int('h',0,23), d=int('d',0,6), m=int('m',1,12), s=int('s',0,60);
+  var P={morning:'Утренний скалолаз',day:'Дневной скалолаз',evening:'Вечерний скалолаз',night:'Ночной скалолаз'};
+  var D=['по понедельникам','по вторникам','по средам','по четвергам','по пятницам','по субботам','по воскресеньям'];
+  var M=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+  var persona=P[q.get('p')]||null;
+  var personal=v!==null;
+
+  if(personal){
+    el('bwwrBig').textContent=v;
+    el('bwwrCap').textContent=pl(v,'визит','визита','визитов')+' за сезон';
+    el('bwwrTop').textContent=top?('Топ-'+top+'% скалолазов Бигвола'):'Сезон 2026';
+    var t='';
+    if(persona&&h!==null) t+=tile(h+':00',persona+(d!==null?', чаще всего '+D[d]:''));
+    if(s!==null&&s>=2) t+=tile(s+' '+pl(s,'неделя','недели','недель'),'подряд на стене');
+    if(m!==null) t+=tile(M[m-1],'пик моего сезона');
+    el('bwwrTiles').innerHTML=t;
+  }else{
+    el('bwwrLab').textContent='Сезон в Бигволе';
+    el('bwwrTiles').innerHTML=tile('15 300','скалолазов были с нами с июля')+tile('19:00','любимое время Бигвола')+tile('655','стартов на соревнованиях');
+  }
+
+  var keep=new URLSearchParams();['v','top','p','h','d','m','s'].forEach(function(k){if(q.get(k)!==null)keep.set(k,q.get(k));});
+  var qs=keep.toString();var url=location.origin+location.pathname+(qs?'?'+qs:'');
+  var text=personal?('Мой сезон в Бигволе: '+v+' '+pl(v,'визит','визита','визитов')+(top?', топ-'+top+'% скалолазов':'')+' 🧗'):'Сезон в Бигволе в цифрах 🧗';
+
+  var lib=null;
+  function loadLib(){
+    if(lib)return lib;
+    lib=new Promise(function(res,rej){
+      if(window.html2canvas)return res(window.html2canvas);
+      var sc=document.createElement('script');
+      sc.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+      sc.onload=function(){res(window.html2canvas);};sc.onerror=rej;
+      document.head.appendChild(sc);
+    });
+    return lib;
+  }
+  function makeBlob(){
+    var ready=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
+    return ready.then(loadLib).then(function(h2c){
+      return h2c(el('bwwrCard'),{scale:1080/336,backgroundColor:null,useCORS:true});
+    }).then(function(c){return new Promise(function(r){c.toBlob(r,'image/png');});});
+  }
+  function download(b){
+    var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='bigwall-sezon-2026.png';
+    document.body.appendChild(a);a.click();a.remove();
+  }
+  el('bwwrShare').addEventListener('click',function(){
+    makeBlob().then(function(b){
+      var f=new File([b],'bigwall-sezon-2026.png',{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){
+        navigator.share({files:[f],text:text}).catch(function(){});
+      }else if(navigator.share){
+        navigator.share({title:'Бигвол',text:text,url:url}).catch(function(){});
+      }else{download(b);}
+    });
+  });
+})();
+</script>
+
+</body></html>
